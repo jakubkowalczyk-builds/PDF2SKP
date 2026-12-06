@@ -1,0 +1,53 @@
+# Deterministic CAD-PDF -> scene.json pipeline config
+# All heights in cm. Scale as "1:50" (S = denominator).
+# Tags contain Polish letters -- file is UTF-8.
+scale: "1:50"
+wall_height: 260.0
+door_height: 210.0
+sill_height: 90.0
+lintel_z: 220.0
+slab_thickness: 20.0
+# Snap / validity tolerance
+tolerance_pt: 0.5
+snap_epsilon_cm: 0.1
+# Layer -> Tag mapping (CAD OCG name -> SketchUp Tag)
+# Aliases with dash/underscore are normalized at runtime, but keep dash canonical.
+layers:
+  A-WALL-INT-EXST:
+    tag: "inw_ściany_wew"
+    group_prefix: "Wall_Int_Exst"
+    z_base: 0
+  A-WALL-EXT-EXST:
+    tag: "inw_ściany_zew"
+    group_prefix: "Wall_Ext_Exst"
+    z_base: 0
+  A-WALL-OPEN-DOOR:
+    role: opening
+  A-WALL-OPEN-WIND:
+    role: opening
+  A-FLOOR-EXST:
+    tag: "inw_posadzka"
+    group_prefix: "Floor"
+    z_base: -20
+    extrude_height: 20.0
+    derive_ceiling:
+      tag: "inw_strop"
+      group_prefix: "Ceiling"
+      z_base: wall_height  # placeholder — resolved to wall_height value at runtime
+      extrude_height: 20.0
+  E-GNIAZDA-EXST:
+    tag: "inw_gniazdka_łączniki"
+    group_prefix: "E_Gniazda"
+    default_height: 30.0
+  E-GNIAZDA:
+    tag: "inw_gniazdka_łączniki"
+    group_prefix: "E_Gniazda"
+    default_height: 30.0
+  E-LACZNIKI-EXST:
+    tag: "inw_gniazdka_łączniki"
+    group_prefix: "E_Laczniki"
+    default_height: 110.0
+  E-LACZNIKI:
+    tag: "inw_gniazdka_łączniki"
+    group_prefix: "E_Laczniki"
+    default_height: 110.0
